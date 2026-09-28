@@ -8,7 +8,7 @@
 const CONTACT = "jeffery.graham@digitalpioneersacademy.org";
 
 /* Which Course Map stop gets the "We are here" marker. */
-const CURRENT_UNIT_ID = "u2";
+const CURRENT_UNIT_ID = "u3";
 
 /* ------------------------------------------------------------
    NEWSLETTER ISSUES
@@ -19,6 +19,35 @@ const CURRENT_UNIT_ID = "u2";
    Text can use `code`, **bold**, and [links](#guides).
    ------------------------------------------------------------ */
 const ISSUES = [
+  {
+    id: "2026-09-28",
+    label: "Sept 28 to Oct 2",
+    title: "Hello, world",
+    summary: "Karel is done. This week scholars write real Python: printing text on the screen, storing information in variables, and asking the user a question.",
+    lede: "For six weeks your scholar programmed Karel, a robot on a grid, by picking from a short list of commands. That's over. This week they open a blank screen and write Python, the same language used at NASA, Netflix, and most of the machine learning work happening right now. The first program every programmer writes prints two words: Hello, world.",
+    note: "This is the week typos start to matter. One missing quotation mark and the whole program refuses to run. That's not your scholar failing, that's the job. Reading the error and finding the line is the skill.",
+    topics: [
+      ["Printing", "Getting the computer to display a message. `print(\"Hello, world!\")` is program number one. By the end of day two, scholars write their name down the screen one letter per line."],
+      ["Variables and types", "Storing information so the program can use it later. Scholars learn that Python cares what kind of information it is: text (`str`), whole numbers (`int`), or decimals (`float`)."],
+      ["Naming things", "Real rules, not suggestions. Variable names use lowercase and underscores, can't start with a number, and should say what they hold. `days_left` beats `d`."],
+      ["User input", "Programs that ask a question and use the answer. There's a catch scholars hit immediately: everything the user types comes back as text, even when they type a number."]
+    ],
+    word: {
+      term: "Variable",
+      def: "A labeled box that holds one piece of information so a program can use it later.",
+      extra: "Every variable has three parts: a name, a type, and a value. In `age = 14`, the name is age, the type is whole number, and the value is 14."
+    },
+    home: [
+      ["Ask for a program with your name in it", "Three lines of Python can ask for a name and greet the person. Your scholar can write that this week. Ask them to run it and type your name in."],
+      ["Try the trap on purpose", "Ask your scholar this: if someone types 14 when the program asks their age, why can't the program just add 1 to it? The answer (the computer sees \"14\" as text, not a number) is the biggest idea of the week."],
+      ["Let the error message do the teaching", "A missing quote or parenthesis stops everything. Our norm is Debug First: read the error, find the line number, fix that line. Ask \"what line did it say?\" instead of looking at the code yourself."],
+      ["Practice is easier now", "Karel needed the grid puzzles. Python doesn't. Fifteen minutes on codehs.com with the login from class, and your scholar can write whatever they want: a joke, a countdown, a program that roasts their little brother."]
+    ],
+    upcoming: [
+      ["Mid-October", "Scholars build Mad Libs, a fill-in-the-blank word game, entirely from scratch."],
+      ["Oct 14 and 15", "Parent-Teacher Conferences (afternoon)"]
+    ]
+  },
   {
     id: "2026-09-21",
     label: "Sept 21 to 25",
