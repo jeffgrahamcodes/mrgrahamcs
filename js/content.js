@@ -40,7 +40,7 @@ const ISSUES = [
     home: [
       ["Ask about the crash", "Ask your scholar what happens if you type letters where a program wants a number, and what they can do about it. If they can explain `try` and `except` in their own words, they have it."],
       ["Find the two kinds of bad answer", "Pick a form you fill out, like a phone number box. Typing \"banana\" is one kind of wrong. Typing a phone number with too many digits is another. Ask which one a program would catch with an exception and which one needs a rule."],
-      ["Quiz prep without a computer", "Have your scholar write one function from memory on paper: a name, a parameter, and a return value. Then ask what each part does. That covers most of the unit."],
+      ["Quiz prep without a computer", "Have your scholar write one function from memory on paper: a name, a parameter, and a return value. Then ask what each part does. The [Unit 9 study guide](#guides) has ten practice questions with answers."],
       ["Read the error out loud", "When something breaks, the error message names the problem. Our norm is Debug First: read it, find the line, then fix that line. Ask \"what did it say?\" before anything else."]
     ],
     upcoming: [
@@ -428,6 +428,153 @@ const CAREERS = [
    Block types: p, list, table, code, callout.
    ------------------------------------------------------------ */
 const STUDY_GUIDES = [
+  {
+    id: "unit-9",
+    label: "Unit 9: Functions and Exceptions",
+    title: "Unit 9 quiz study guide",
+    quiz: "The Unit 9 quiz (CodeHS 9.6.1) is 15 multiple choice questions on functions and exceptions.",
+    intro: [
+      { type: "p", text: "Almost every question asks you to read a short program and say what it prints, or which version of a program works. They fall into five buckets: writing and calling functions, parameters, where variables live, return values, and exceptions." },
+      { type: "p", text: "Don't just read this. Grab a pencil and trace the code line by line, writing down what each variable holds. Scholars who trace on paper get these right. Scholars who guess in their head get tricked by the answer choices that look almost the same." },
+      { type: "callout", text: "**Debug First.** If two answer choices look nearly identical, find the one tiny difference between them. That difference is what the question is testing." }
+    ],
+    sections: [
+      {
+        title: "Writing and calling functions",
+        blocks: [
+          { type: "p", text: "A function is a named set of instructions. You define it once with `def`, then call it as many times as you want. Defining is writing the recipe. Calling is cooking." },
+          { type: "code", text: "def say_hi(name):\n    print(\"hi \" + name)\n\nsay_hi(\"Margaret\")" },
+          { type: "p", text: "**Check every definition for four things:** the word `def`, a name, parentheses, and a colon at the end, with the body indented underneath. `function say_hi(name):` is JavaScript, not Python. `def say_hi:` is missing the parentheses." },
+          { type: "p", text: "**Python has to read the definition before the call.** Call a function above its `def` line and you get a `NameError` saying the name isn't defined. The definition doesn't have to be at the top of the file. It just has to come first." },
+          { type: "p", text: "**Straight quotes only.** Curly quotes, the kind a word processor makes, are a syntax error in Python. If a quiz answer has `‘Polly’` with curly quotes, it breaks." },
+          { type: "table",
+            head: ["Looks like", "What it is", "Works?"],
+            rows: [
+              ["`def greet():`", "A correct definition", "Yes"],
+              ["`def greet:`", "Missing parentheses", "No"],
+              ["`function greet():`", "JavaScript, not Python", "No"],
+              ["`greet()` above the `def`", "Called before it exists", "No, NameError"]
+            ] }
+        ]
+      },
+      {
+        title: "Parameters and default values",
+        blocks: [
+          { type: "p", text: "A parameter is a variable in the parentheses of the `def` line. It lets you hand a function information. The value you pass in when you call the function is the argument." },
+          { type: "code", text: "def balloon_choice(color):\n    print(\"I would like a \" + color + \" balloon.\")\n\nballoon_choice(\"green\")" },
+          { type: "p", text: "**Match them up.** A function with one parameter needs one argument. A function with empty parentheses, like `def balloon_choice():`, can't take an argument (that's a `TypeError`), and it can't use a `color` that nobody handed it (that's a `NameError`)." },
+          { type: "p", text: "**Default values** give a parameter a starting value so the function still works when nobody fills it in:" },
+          { type: "code", text: "def say_hi(first_name=\"John\", last_name=\"Doe\"):\n    print(\"hi \" + first_name + \" \" + last_name)\n\nsay_hi(\"Polly\")   # hi Polly Doe" },
+          { type: "p", text: "Arguments fill in from left to right. One argument fills the first parameter. The second keeps its default." },
+          { type: "callout", text: "**The rule the quiz loves:** parameters with defaults go LAST. `def area(width, height=10):` works. `def area(width=10, height):` is a SyntaxError, because Python can't tell which parameter a single argument is meant for." }
+        ]
+      },
+      {
+        title: "Where variables live (scope)",
+        blocks: [
+          { type: "p", text: "Think of two boxes. The global box holds variables made outside any function. Each function gets its own box for the variables made inside it. When a function ends, its box is thrown away." },
+          { type: "table",
+            head: ["Situation", "What happens"],
+            rows: [
+              ["Read an outside variable from inside a function", "Works. The function looks in its own box, then in the global box."],
+              ["Make a variable inside a function, then use it outside", "`NameError`. That variable was thrown away when the function ended."],
+              ["Give a function a variable with the same name as an outside one", "Python makes a second, separate variable. The outside one never changes."]
+            ] },
+          { type: "p", text: "**The same-name trap** is where the quiz tricks people. Here's the pattern:" },
+          { type: "code", text: "name = \"Tracy\"\n\ndef print_hello(name):\n    name = \"Turtle\"\n    print(\"hello \" + name)\n\nprint_hello(name)\nprint(name)" },
+          { type: "p", text: "This prints `hello Turtle`, then `Tracy`. Inside the function, `name` is its own box with its own value. The outside `name` was never touched." },
+          { type: "p", text: "**A parameter does the same thing.** If a function has a parameter called `x_pos`, the value you pass in is what the function uses. The global `x_pos` sitting outside is ignored while the function runs, and it's still exactly what it was when the function ends." },
+          { type: "p", text: "**How to trace it:** draw the two boxes. Fill in the global box first. Every time a function is called, draw a new box for it and fill in its parameters. Cross the box out when the function ends." }
+        ]
+      },
+      {
+        title: "Return values",
+        blocks: [
+          { type: "p", text: "Printing shows something on the screen for a person. Returning hands a value back to the code that called the function, so the program can use it." },
+          { type: "table",
+            head: ["", "`print`", "`return`"],
+            rows: [
+              ["Who gets the value?", "The person looking at the screen", "The code that called the function"],
+              ["Can you store it in a variable?", "No, you get `None`", "Yes"],
+              ["Can you do math with it?", "No", "Yes"]
+            ] },
+          { type: "code", text: "def double(n):\n    print(n * 2)\n\nresult = double(4)   # prints 8\nprint(result)        # prints None" },
+          { type: "p", text: "A function that prints but never returns hands back `None`. That's Python's way of saying \"nothing came back.\"" },
+          { type: "p", text: "**`return` ends the function.** Any line after a `return` inside that function never runs." },
+          { type: "p", text: "**Functions can call other functions.** Work from the inside out, the same way you would in math class:" },
+          { type: "code", text: "def add_two(x):\n    return x + 2\n\ndef times_three(x):\n    return x * 3\n\nprint(add_two(times_three(4)))   # times_three(4) is 12, then add_two(12) is 14\nprint(times_three(add_two(4)))   # add_two(4) is 6, then times_three(6) is 18" },
+          { type: "p", text: "Same two functions, different order, different answers. Always solve the innermost call first." },
+          { type: "p", text: "**Adding two calls is not nesting.** `add_two(x) + times_three(x)` runs both functions on the same `x` and adds the results. With `x` as 4 that's 6 plus 12, which is 18." }
+        ]
+      },
+      {
+        title: "Exceptions: try and except",
+        blocks: [
+          { type: "p", text: "An exception is what Python raises when something goes wrong and the program doesn't know how to continue. Without a plan, the program crashes. A `try` and `except` is the plan." },
+          { type: "code", text: "try:\n    number = int(input(\"Enter a number: \"))\n    print(\"Your number: \" + str(number))\nexcept ValueError:\n    print(\"That wasn't a number!\")" },
+          { type: "p", text: "Python tries the lines under `try`. If one of them raises a `ValueError`, it jumps straight to `except`. If nothing goes wrong, `except` is skipped." },
+          { type: "table",
+            head: ["Input to `int()`", "Result"],
+            rows: [
+              ["`5` or `-4`", "Works. Negative numbers are fine for `int()`."],
+              ["`hi` or `Four`", "`ValueError`"],
+              ["`3.0` or `1.2`", "`ValueError`. `int()` can't read a decimal point."],
+              ["`*`", "`ValueError`"]
+            ] },
+          { type: "p", text: "**Errors and rules are different jobs.** A negative number isn't an exception. Python has no problem with `-4`. If you want to reject it, you need an `if` statement. `except` handles errors. `if` handles rules." },
+          { type: "p", text: "**`except` only catches the error you name.** `except ValueError` catches a `ValueError` and nothing else. If a different error shows up, like `ZeroDivisionError`, the program still crashes." },
+          { type: "p", text: "**The retry loop.** Put `try` inside a `while True` loop and use `return` to leave once the input is good:" },
+          { type: "code", text: "def get_positive_number():\n    while True:\n        try:\n            number = int(input(\"Enter a positive number: \"))\n            if number > 0:\n                return number\n            print(\"The number must be positive!\")\n        except ValueError:\n            print(\"That wasn't a number!\")" },
+          { type: "p", text: "To trace this one, take the inputs one at a time. For each, ask two questions: does `int()` crash on it, and if not, does it pass the `if`? A decimal crashes `int()`, so it goes to `except`. A negative number passes `int()` but fails the `if`. Only a good number reaches `return`." },
+          { type: "p", text: "**Why programmers use try and except:** to handle errors gracefully, either by fixing the problem or by showing a useful message instead of letting the program crash." }
+        ]
+      }
+    ],
+    practice: {
+      intro: "Try all ten before you look at the answers. Trace each one on paper first.",
+      questions: [
+        { q: "Which line starts a correct function definition?",
+          choices: ["`def greet:`", "`function greet():`", "`greet(): def`", "`def greet():`"],
+          answer: "D", why: "A Python function needs `def`, a name, parentheses, and a colon." },
+        { q: "What does this program print?",
+          code: "def shout(word):\n    print(word + \"!\")\n\nshout(\"hey\")\nshout(\"hi\")",
+          choices: ["`hey!` and then `hi!`", "`word!` twice", "`hey` and then `hi`", "An error"],
+          answer: "A", why: "Each call hands a new value to `word`, and the function adds the exclamation point." },
+        { q: "What does this program print?",
+          code: "def power(base, exp=2):\n    return base ** exp\n\nprint(power(5))",
+          choices: ["10", "25", "7", "An error"],
+          answer: "B", why: "Only `base` was given, so `exp` keeps its default of 2. 5 to the power of 2 is 25." },
+        { q: "Which function definition is NOT valid?",
+          choices: ["`def area(w, h):`", "`def area(w=2, h=3):`", "`def area(w=2, h):`", "`def area(w, h=3):`"],
+          answer: "C", why: "A parameter with a default can't come before one without a default." },
+        { q: "What does this program print?",
+          code: "score = 10\n\ndef add_bonus():\n    score = 50\n    print(score)\n\nadd_bonus()\nprint(score)",
+          choices: ["50 and then 50", "10 and then 10", "10 and then 50", "50 and then 10"],
+          answer: "D", why: "The function makes its own `score`. The outside `score` is still 10." },
+        { q: "What happens when this runs?",
+          code: "def make():\n    secret = 7\n\nmake()\nprint(secret)",
+          choices: ["It prints 7", "It prints None", "It prints 0", "A NameError"],
+          answer: "D", why: "`secret` only existed inside the function. It was thrown away when the function ended." },
+        { q: "What does this program print?",
+          code: "def double(n):\n    print(n * 2)\n\nresult = double(4)\nprint(result)",
+          choices: ["8 only", "8 and then 8", "8 and then None", "None only"],
+          answer: "C", why: "The function prints 8, but it never returns anything. `result` holds `None`." },
+        { q: "What does this program print?",
+          code: "def add_two(x):\n    return x + 2\n\ndef times_three(x):\n    return x * 3\n\nprint(add_two(times_three(4)))",
+          choices: ["10", "12", "14", "18"],
+          answer: "C", why: "The inner call goes first: `times_three(4)` is 12, then `add_two(12)` is 14. The other order would give 18." },
+        { q: "What happens when the user types 0?",
+          code: "try:\n    n = int(input(\"Number: \"))\n    print(10 / n)\nexcept ValueError:\n    print(\"Not a number\")",
+          choices: ["It prints `Not a number`", "It prints 0", "It crashes with a ZeroDivisionError", "It prints 10"],
+          answer: "C", why: "`int(\"0\")` works fine, so there's no `ValueError`. Dividing by zero is a different error, and `except ValueError` doesn't catch it." },
+        { q: "The user types `abc`, then `4.5`, then `7`. What does this program print?",
+          code: "def ask():\n    while True:\n        try:\n            n = int(input(\"> \"))\n            return n\n        except ValueError:\n            print(\"Nope\")\n\nprint(ask())",
+          choices: ["`Nope`, then `7`", "`Nope`, `Nope`, then `7`", "`Nope`, `Nope`, then `4.5`", "`7`"],
+          answer: "B", why: "`abc` and `4.5` both crash `int()`, so each one prints `Nope` and the loop asks again. `7` works, so `return` ends the function." }
+      ]
+    },
+    closing: "**Missed one?** Go back to that section above, reread it, then try the question again without peeking. Missed 3 or more on scope? Draw the two boxes. Every time."
+  },
   {
     id: "unit-2",
     label: "Unit 2: Programming with Karel",
