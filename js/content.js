@@ -48,6 +48,232 @@ const ISSUES = [
     ]
   },
   {
+    id: "2026-11-23",
+    label: "Nov 23 to 27",
+    title: "Handing a value back",
+    summary: "Scholars finish variable scope, then learn return values: the difference between a function that shows an answer and one that hands it back.",
+    lede: "Here's a puzzle scholars solved this week. A function does its job, the screen stays blank, and nobody can say where the answer went. The answer is that the function printed nothing and returned nothing, so the 10 it calculated just vanished. Printing shows a number to a person. Returning hands it to the program.",
+    note: "One class this week was a short 40-minute period. We trimmed to the ideas that matter most and moved the last exercises to next week.",
+    topics: [
+      ["Variable shadowing", "What happens when a function makes its own variable with the same name as one outside it. Python keeps two separate variables, so the outside one never changes."],
+      ["Return values", "A function can hand a value back to whoever called it. Scholars compare `print` and `return` side by side and see that only a returned value can be stored, added to, or used again."],
+      ["None", "What Python gives you when a function prints something but returns nothing. Scholars hit it on purpose so they recognize it later."],
+      ["Functions calling functions", "Putting one function inside another, like `times_three(add_two(5))`. Order matters: that gives 21, but `add_two(times_three(5))` gives 17."]
+    ],
+    word: {
+      term: "Return value",
+      def: "The answer a function hands back to the code that called it.",
+      extra: "Think of a vending machine. A price on its screen is a print. The snack that drops into your hand is a return. Only the snack is something you can use."
+    },
+    home: [
+      ["Print or return?", "Ask your scholar to explain the difference using a vending machine, a cashier, or anything else with a screen and a thing you walk away with. Two sentences is plenty."],
+      ["Order matters", "Put on socks, then shoes. Now try shoes, then socks. Ask how that connects to `times_three(add_two(5))` versus `add_two(times_three(5))`."],
+      ["Ask where the 10 went", "If a function works out an answer and never prints or returns it, where does the answer go? Your scholar has seen this one live."],
+      ["Guess a temperature", "Ask your scholar what 212 degrees Fahrenheit is in Celsius, then 32. They'll write that converter in code very soon, and they'll test it with exactly those numbers."]
+    ],
+    upcoming: [
+      ["Next week", "Exceptions: making a program survive bad input, then the Unit 9 quiz."]
+    ]
+  },
+  {
+    id: "2026-11-16",
+    label: "Nov 16 to 20",
+    title: "Write it once, use it again",
+    summary: "Scholars finish the Password Authenticator, then spend the week on functions: how to write them, how to hand them information, and where variables live.",
+    lede: "Scholars built a program that locks you out after three wrong passwords, then tested each other's. The sneaky bug is one extra attempt: a program that allows four tries when the rule says three. The only way to catch it is to try the right password on the very last allowed attempt. After that, the class moved to functions, which are how programmers stop writing the same code twice.",
+    note: "Functions aren't new to your scholar. In August they taught Karel to turn right by defining `turn_right`. Python functions work the same way, and that connection did a lot of the teaching this week.",
+    topics: [
+      ["Functions", "Naming a set of instructions with `def` and running it by calling it. Python has to read the definition before the call, or it says the name doesn't exist."],
+      ["Parameters", "Handing a function information so one function can do the work of two. Scholars rewrote two nearly identical greeting functions into one that takes a `style`."],
+      ["Default values", "Giving a parameter a starting value so the function still works when nobody fills it in."],
+      ["Scope", "Where a variable can be seen. A variable made inside a function stays inside it. Reading an outside variable from inside works. Changing it is where things get complicated."]
+    ],
+    word: {
+      term: "Scope",
+      def: "The part of a program where a variable can be seen and used.",
+      extra: "A variable made inside a function is like a note passed in a classroom. It exists while the function runs, and once the function ends, it's gone."
+    },
+    home: [
+      ["Turn a chore into a function", "Pick one, like making a sandwich. Ask your scholar what the function would be called and what information it needs handed in (bread? filling?). That's a name and its parameters."],
+      ["Recipe versus cooking", "Writing a recipe doesn't make dinner. A function works the same way: defining it is the recipe, calling it is cooking. Ask which one happens first."],
+      ["Spot the repeat", "When your scholar says they wrote the same thing twice, ask how one function could replace both. That's the question the whole week was built on."],
+      ["Ask about the off-by-one", "Three attempts allowed, but the program gives four. Ask your scholar how they tested to make sure theirs stopped at exactly three."]
+    ],
+    upcoming: [
+      ["Next week", "Return values: how a function hands an answer back to the program."]
+    ]
+  },
+  {
+    id: "2026-11-09",
+    label: "Nov 9 to 13",
+    title: "Loops inside loops",
+    summary: "Scholars nest loops inside loops, take the Unit 7 quiz, build star patterns from scratch, and start the Password Authenticator.",
+    lede: "Four loops, each running four more loops inside it. How many times does the inner code run? Scholars wrote a number down before anyone spoke, and the most common answer was 8. The real answer is 16. Adding feels natural; multiplying is what nested loops do.",
+    note: "After the Unit 7 quiz, scholars got a programming task with no teacher explanation, so every step shows exactly what the output should look like. They check their own work by comparing pictures.",
+    topics: [
+      ["Nested loops", "A loop inside another loop. Every time the outer loop moves one step, the inner loop runs all the way through."],
+      ["Rolling dice", "Two dice make 36 combinations. Scholars find that `range(6)` gives a die face of zero, which is why a six-sided die needs `range(1, 7)`."],
+      ["Unit 7 quiz and Star Chart", "The quiz covers while loops, for loops, and break and continue. Afterward scholars print stars: one row of eight, a rectangle, then a triangle growing from one star to five."],
+      ["Password Authenticator", "A program that checks a password and locks you out after three wrong tries. Scholars plan it on paper first, then build it."]
+    ],
+    word: {
+      term: "Nested loop",
+      def: "A loop inside another loop.",
+      extra: "Picture a clock. The seconds hand runs a full lap of 60 every time the minute hand ticks once. Inner loop, outer loop."
+    },
+    home: [
+      ["Multiply, don't add", "Four shelves with four books on each. Ask how many books, then ask why a nested loop would count it the same way."],
+      ["Draw a triangle", "On paper, ask your scholar to draw rows of 1, 2, 3, 4, and 5 stars. They'll say the pattern out loud before they code it."],
+      ["How many outcomes?", "Two dice, six sides each. Ask how many combinations are possible. The answer is 36, and it's the same multiplication."],
+      ["Ask about the lockout", "Three tries, then locked out. Ask how the program keeps count of attempts and where that counter has to start."]
+    ],
+    upcoming: [
+      ["Next week", "Scholars finish the Password Authenticator and start learning functions."]
+    ]
+  },
+  {
+    id: "2026-11-02",
+    label: "Nov 2 to 6",
+    title: "Counting, adding up, and knowing when to stop",
+    summary: "Scholars finish while loops, learn for loops and `range`, and use `break` and `continue` to control a loop from the inside.",
+    lede: "A while loop repeats until something changes. A for loop repeats a set number of times. This week scholars learned to pick the right one, then learned how to count, add up a running total, and step out of a loop early.",
+    note: "Our first for loop class ran short, so we spent the extra time on the idea that trips everyone up: the last number in a `range` never prints.",
+    topics: [
+      ["For loops and range", "`range(5, 21, 5)` gives 5, 10, 15, 20. The stop number (21) never prints, and counting down needs a third number: `range(100, 49, -2)`."],
+      ["Running totals", "Create a total before the loop, add to it inside the loop, use it after. Scholars already did this in the Quiz Game score, they just didn't have a name for it."],
+      ["Break and continue", "`break` ends the loop. `continue` skips the rest of this one pass and keeps going. A good rule: \"stop\" means break, \"skip\" means continue."],
+      ["Higher/Lower", "A number-guessing game that says Too high or Too low. The tricky part is the order of the checks, so a first-try win doesn't print the wrong message first."]
+    ],
+    word: {
+      term: "Accumulator",
+      def: "A variable that collects a total as a loop runs.",
+      extra: "The score in the Quiz Game was an accumulator before we had a word for it. It starts at zero before the loop, gets added to inside it, and is used after."
+    },
+    home: [
+      ["Count by fives", "Ask your scholar to count from 5 to 100 by fives, then ask what start, stop, and step they'd give `range`. Does the stop number get said out loud?"],
+      ["Add it up as you go", "Next time you're at the store, keep a running total of the cart. Ask where the total starts and when it gets used."],
+      ["Break or continue?", "\"Stop searching once you find your keys.\" \"Skip the rooms you've already cleaned.\" Ask which one is break and which is continue."],
+      ["Why 101?", "To print 10 through 100 by tens, scholars write `range(10, 101, 10)`. Ask them why the stop is 101 and not 100. They'll know."]
+    ],
+    upcoming: [
+      ["Next week", "Nested loops, and the Unit 7 quiz."]
+    ]
+  },
+  {
+    id: "2026-10-26",
+    label: "Oct 26 to 30",
+    title: "The quiz game and loops that never end",
+    summary: "Scholars build a quiz game with a running score, then start while loops, which repeat code until something changes.",
+    lede: "The week opened with a trivia round. One question asked scholars to type a word instead of picking a letter, and the room produced \"cheetah,\" \"Cheetah,\" \"a cheetah,\" and \"cheeta.\" A person counts all of them right. Would a computer? That moment set up the whole Quiz Game project.",
+    note: "Every scholar can earn full credit on the Quiz Game. They choose a ready-made set of questions, change one, or write their own. The scaffolding isn't the easy path, it's a legitimate path.",
+    topics: [
+      ["Quiz Game", "A multiple-choice quiz scholars design and code. It keeps a running score, accepts two forms of at least one answer, and reports the final score as a rounded percentage."],
+      ["The score variable", "A score has to start at zero before the first question. Put that line in the wrong place and the score resets or never adds up. It's the bug this project produces most."],
+      ["While loops", "Repeating code for as long as something is true. Scholars wrote a countdown three ways: from 5, from 20, and from a number the user types."],
+      ["Infinite loops", "Every while loop needs a start, a condition, and a change inside the body. Leave out the change and the loop never stops."]
+    ],
+    word: {
+      term: "Infinite loop",
+      def: "A loop that never stops because nothing inside it ever makes the condition false.",
+      extra: "It isn't a crash. Scholars press the stop button, look at the last line in the loop, and ask whether that line moves the variable toward False."
+    },
+    home: [
+      ["Be the quiz game", "Have your scholar quiz you with three questions and keep score. Then ask what they had to keep track of. The answer is the score variable."],
+      ["Say it like a loop", "\"While there are dishes in the sink, wash one.\" Ask your scholar to make up their own. If they can, they get it."],
+      ["The three things", "Try a countdown: start at 5, keep going while the number is above 0, subtract 1 each time. Ask which part is the start, which is the condition, and which is the change."],
+      ["Ask about the stop button", "If a program runs forever, the site didn't break. Ask your scholar what they check first."]
+    ],
+    upcoming: [
+      ["Next week", "For loops, counting, and breaking out of a loop early."]
+    ]
+  },
+  {
+    id: "2026-10-19",
+    label: "Oct 19 to 23",
+    title: "And, or, not",
+    summary: "Scholars combine conditions with `and`, `or`, and `not`, learn why decimals in Python can be slightly off, and take the Unit 5 quiz.",
+    lede: "Is a number equal to itself? That sounds like a trick question, and this week it nearly was. Scholars predicted whether two numbers that look the same are equal. Python said no. Computers store decimals in a way that leaves tiny hidden differences, and that's why programmers round before they compare.",
+    note: "Python has no `!` for \"not.\" It uses the word `not`. CodeHS's own lesson plan gets this wrong, so we flagged it in class before anyone had to find out the hard way.",
+    topics: [
+      ["Logical operators", "Combining conditions. `and` needs both sides true. `or` needs at least one. `not` flips the answer. Scholars picked the right one for real decisions, like who gets a key to the classroom."],
+      ["Floats and rounding", "A float is a number with a decimal. Python can't always store one exactly, so `round()` lets scholars compare two numbers on the digits that matter."],
+      ["Unit 5 quiz", "Fifteen multiple choice questions where scholars read code and predict what it prints."],
+      ["Field Trip Desk", "After the quiz, scholars build a program from scratch that decides who can go on a field trip and whether they've paid, using everything from the unit."]
+    ],
+    word: {
+      term: "Float",
+      def: "A number with a decimal part.",
+      extra: "In Python, 100 divided by 3 comes out as 33.333333333333336. The 6 on the end is leftover rounding from how the computer stores the number, which is why `round()` exists."
+    },
+    home: [
+      ["And or or?", "A club is open to 9th graders or 10th graders. Ask your scholar why that can't be `and`. Nobody is in both grades at once, so an `and` would never be true."],
+      ["Split the bill", "Three students share a $100 trip. Ask what each one owes and what happens to the last penny. That's the same problem the Field Trip Desk had to solve."],
+      ["Trace it by hand", "Quiz questions ask scholars to predict output. Have them read a few lines of code on paper and say what it prints before they run it."],
+      ["Ask about the exclamation point", "Why doesn't Python use `!` for not? It's a quick way to hear whether your scholar knows the rule."]
+    ],
+    upcoming: [
+      ["Next week", "Quiz Game: scholars build a trivia game with a running score."]
+    ]
+  },
+  {
+    id: "2026-10-12",
+    label: "Oct 12 to 16",
+    title: "True or false",
+    summary: "Mad Libs wraps up, and scholars start teaching programs to make decisions, beginning with True and False.",
+    lede: "When scholars passed their Mad Libs programs around, they learned something every software designer learns: the person using it gets no hints. A classmate who can't work out what to type isn't wrong, the program's prompts are. This week the focus shifts to decisions, the way a program chooses what to do next.",
+    note: "Parent-Teacher Conferences are Wednesday and Thursday afternoon. If you can't make it, the email on the Our Class page works any time.",
+    topics: [
+      ["Booleans", "A value that is only ever True or False. Scholars stood up for yes and sat down for no, and counted the room in seconds because there were only two answers. That's why Python has exactly two boolean values."],
+      ["Naming for meaning", "Boolean names should sound like yes or no questions: `is_raining` and `have_pet`, not `weather` or `pet`."],
+      ["If statements", "Code that only runs when something is true, with `elif` and `else` for the other paths."],
+      ["Comparison operators", "Asking questions with code: is this bigger, smaller, or the same? Scholars learn that `==` asks a question while `=` stores a value."]
+    ],
+    word: {
+      term: "Boolean",
+      def: "A value that is only ever True or False.",
+      extra: "The capital letter matters. Typing `true` gives a NameError, because Python goes looking for a variable called true and can't find one."
+    },
+    home: [
+      ["Yes or no?", "Ask your scholar three yes-or-no questions about your day. Then ask for one that can't be answered with yes or no. Why does a program need the first kind?"],
+      ["Name it like a question", "Is `is_raining` a better name than `weather`? Ask why. The answer is that it can only be True or False."],
+      ["Quotes change everything", "`has_pet = \"True\"` runs without an error, and it's still wrong. Ask your scholar what the quotes did."],
+      ["Read the error", "A missing capital letter stops the whole program. Our norm is Debug First: read the error, find the line, then fix that line."]
+    ],
+    upcoming: [
+      ["Oct 14 and 15", "Parent-Teacher Conferences (afternoon)"],
+      ["Next week", "Combining conditions with and, or, and not."]
+    ]
+  },
+  {
+    id: "2026-10-05",
+    label: "Oct 5 to 9",
+    title: "Math, strings, and why there are so many languages",
+    summary: "Scholars finish the Python basics, learn how computers read different programming languages, and start Mad Libs.",
+    lede: "Last week scholars stored information and asked the user questions. This week the toolkit gets bigger: doing math in code, gluing pieces of text together, and stepping back to ask why Python isn't the only programming language. Then Thursday they start building a word game from scratch.",
+    note: "The first Mad Libs day was rocky, and it taught us something. Writing a story with blanks already in it is hard. Writing a normal sentence and then crossing out the fun words is easy. We reset with that move, and it worked.",
+    topics: [
+      ["Math operators", "Letting Python do arithmetic, following the same order of operations scholars know from math class."],
+      ["String operators", "Joining text with `+`. The catch: Python won't glue a number to a word unless it's converted first, with `str()`."],
+      ["Programming languages", "Python is interpreted, which means it reads and runs code one line at a time. Languages like Java are compiled, which means they're translated whole before they run. Neither one is simply better."],
+      ["Mad Libs", "A fill-in-the-blank story game. The program asks the user for words, then drops them into a story. The first rule: the user answers blind, so the prompts have to explain themselves."]
+    ],
+    word: {
+      term: "Interpreter",
+      def: "The program that reads your code and runs it one line at a time.",
+      extra: "A compiled language is like translating a whole book before anyone reads it. An interpreter is like translating a conversation as it happens."
+    },
+    home: [
+      ["Compiled or interpreted?", "Ask your scholar to explain the difference using a translated book versus a live translator. Faster to run and faster to write are two different things, and they should be able to tell you which is which."],
+      ["Play Mad Libs the old way", "Ask for a noun, a verb, and an adjective without showing the story. Then ask what their program has to keep track of."],
+      ["The quote trap", "Ask why `\"I am \" + 15` breaks but `\"I am \" + str(15)` works. It's the most common error of the week."],
+      ["Which language is best?", "Ask them. The right answer in our class is \"it depends on the job.\""]
+    ],
+    upcoming: [
+      ["Oct 14 and 15", "Parent-Teacher Conferences (afternoon)"],
+      ["Next week", "Scholars finish Mad Libs and start making programs choose between options."]
+    ]
+  },
+  {
     id: "2026-09-28",
     label: "Sept 28 to Oct 2",
     title: "Hello, world",
