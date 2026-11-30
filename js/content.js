@@ -8,7 +8,7 @@
 const CONTACT = "jeffery.graham@digitalpioneersacademy.org";
 
 /* Which Course Map stop gets the "We are here" marker. */
-const CURRENT_UNIT_ID = "u3";
+const CURRENT_UNIT_ID = "u9";
 
 /* ------------------------------------------------------------
    NEWSLETTER ISSUES
@@ -19,6 +19,34 @@ const CURRENT_UNIT_ID = "u3";
    Text can use `code`, **bold**, and [links](#guides).
    ------------------------------------------------------------ */
 const ISSUES = [
+  {
+    id: "2026-11-30",
+    label: "Nov 30 to Dec 4",
+    title: "Programs that don't crash",
+    summary: "Scholars learn how to make a program survive bad input instead of crashing, then wrap up Unit 9 with a quiz on functions and exceptions.",
+    lede: "Type your age into a program that expects a number, and type \"hi\" instead. Crash. This week scholars learn how real programs deal with that: they expect people to type the wrong thing, and they have a plan for it. The tool is called an exception, and it's the last big idea in Unit 9 before the quiz.",
+    note: "Scholars start the week by breaking two programs on purpose, then sort the crashes into groups. Spotting what the crashing inputs have in common is the skill the whole lesson rests on.",
+    topics: [
+      ["Exceptions", "What Python does when something goes wrong while a program runs. Typing `hi` where a number is expected, or dividing by zero, each raise an exception with its own name, like `ValueError` and `ZeroDivisionError`."],
+      ["try and except", "A way to say \"try this risky line, and if it fails, do this instead.\" The program keeps running and shows a friendly message instead of a wall of red error text."],
+      ["The retry loop", "Combining a loop with `try` and `except` so the program keeps asking until the user gives a good answer. Scholars saw the same idea in the Password Authenticator."],
+      ["Unit 9 quiz", "A 15 question multiple choice quiz on functions, parameters, return values, and exceptions. Scholars take it on their own."]
+    ],
+    word: {
+      term: "Exception",
+      def: "An error that happens while a program is running, which the program can be written to catch and handle.",
+      extra: "Not every bad input is an exception. If someone types -5 for their age, Python has no problem with it. That one needs an `if` statement. Exceptions handle errors; `if` handles rules."
+    },
+    home: [
+      ["Ask about the crash", "Ask your scholar what happens if you type letters where a program wants a number, and what they can do about it. If they can explain `try` and `except` in their own words, they have it."],
+      ["Find the two kinds of bad answer", "Pick a form you fill out, like a phone number box. Typing \"banana\" is one kind of wrong. Typing a phone number with too many digits is another. Ask which one a program would catch with an exception and which one needs a rule."],
+      ["Quiz prep without a computer", "Have your scholar write one function from memory on paper: a name, a parameter, and a return value. Then ask what each part does. That covers most of the unit."],
+      ["Read the error out loud", "When something breaks, the error message names the problem. Our norm is Debug First: read it, find the line, then fix that line. Ask \"what did it say?\" before anything else."]
+    ],
+    upcoming: [
+      ["End of this week", "Unit 9 quiz on functions and exceptions. The [Course Map](#map) shows where we go next."]
+    ]
+  },
   {
     id: "2026-09-28",
     label: "Sept 28 to Oct 2",
