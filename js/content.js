@@ -8,7 +8,7 @@
 const CONTACT = "jeffery.graham@digitalpioneersacademy.org";
 
 /* Which Course Map stop gets the "We are here" marker. */
-const CURRENT_UNIT_ID = "u9";
+const CURRENT_UNIT_ID = "u10";
 
 /* ------------------------------------------------------------
    NEWSLETTER ISSUES
@@ -19,6 +19,34 @@ const CURRENT_UNIT_ID = "u9";
    Text can use `code`, **bold**, and [links](#guides).
    ------------------------------------------------------------ */
 const ISSUES = [
+  {
+    id: "2026-12-07",
+    label: "Dec 7 to 11",
+    title: "Every character has an address",
+    summary: "A new unit starts: strings. Scholars learn that every character in a piece of text has a numbered address, and use those numbers to pull out exactly the letters they want.",
+    lede: "The unit opens with a question scholars can't answer yet: could you print someone's initials from their full name? Not today. First they have to learn how Python keeps track of text, and the answer is that it numbers every single character. That question stays on the board overnight, and the next day they get to answer it.",
+    note: "Python counts from zero, so the first letter of a word lives at 0, not 1. The last letter lives at -1. Both of those feel wrong at first. By the end of the week they won't.",
+    topics: [
+      ["Indexing", "Picking one character out of a string by its number. `name[0]` is the first character, and negative numbers count from the back, so `name[-1]` is the last."],
+      ["Your own name", "Scholars write their full name one letter per box, number it from both ends, and find the index of the first letter of their last name. The space counts as a character, and it's the thing most people forget."],
+      ["IndexError", "What Python says when you ask for a character that isn't there. The highest index is always one less than the length, so a 20-character string tops out at 19."],
+      ["Unit tests", "A program that passes every test it was given can still be wrong. Scholars see an initials program that works on one name and breaks on the next, which is why we test with more than one input."]
+    ],
+    word: {
+      term: "Index",
+      def: "The number that marks a character's position in a string, starting at 0.",
+      extra: "In `\"hi there!\"` the h is at 0 and the space is at 2. The last character, the exclamation point, is at 8 and also at -1. Same character, two addresses."
+    },
+    home: [
+      ["Number your name", "Write your full name on paper, one letter per box, and number the boxes starting at 0. Ask your scholar what number your last name starts on. Remember the space."],
+      ["Two addresses", "Every character has a positive number and a negative one. Ask your scholar for both addresses of the last letter of your first name."],
+      ["Try a second name", "Ask your scholar to test their program on a different name than their own. A program that only works for one name isn't finished."],
+      ["Ask about the space", "Is the space between a first and last name a character? Ask your scholar what index it sits on in your name."]
+    ],
+    upcoming: [
+      ["Next up", "Slicing: grabbing a whole chunk of a string at once, like a last name, instead of one letter at a time. A quiz closes out the unit."]
+    ]
+  },
   {
     id: "2026-11-30",
     label: "Nov 30 to Dec 4",
@@ -389,7 +417,7 @@ const UNITS = [
   ["u7","November to December","Looping","Repeating code to handle big jobs, like counting, adding up totals, or asking until the answer is right."],
   ["u8","December","Password Authenticator","A program that checks whether a password is correct.", true],
   ["u9","December","Functions and exceptions","Building reusable pieces of code and handling errors so programs don't crash."],
-  ["u10","January","Strings","Working with text: searching it, slicing it, changing it."],
+  ["u10","December to January","Strings","Working with text: searching it, slicing it, changing it."],
   ["u11","January","Game of Pig","A dice game where scholars code the rules and scoring.", true],
   ["mid","Late January","Semester review and midterm","A check on everything from the first half of the year."],
   ["u12","February","Data structures","Storing lots of information at once in lists and similar tools."],
